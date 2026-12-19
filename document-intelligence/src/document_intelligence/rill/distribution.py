@@ -418,7 +418,7 @@ class RillAdoptionManager(RillRuntimeManager):
         if model_version != lock.supported or handler_version != lock.supported:
             raise RillDistributionError(
                 "RILL_CONSUMER_VERSION_MISMATCH",
-                "LessonForge consumer model and handler must be qualified for RillML 1.2.0",
+                "LessonForge consumer model and handler must be qualified for RillML 1.10.0",
             )
         model_artifact = self._local_artifact(
             "model", model_id, model_version, model_path, runtime_api=lock.stable_runtime_api
@@ -682,7 +682,7 @@ class RillAdoptionManager(RillRuntimeManager):
             version=version,
             runtimeApiVersion=runtime_api,
             handlerApiVersion=handler_api,
-            minRuntimeVersion="1.2.0" if kind == "handler" else None,
+            minRuntimeVersion="1.10.0" if kind == "handler" else None,
             url=f"https://local.invalid/{artifact_id}/{version}",
             sha256=RillAdoptionManager._sha256(path),
             size=path.stat().st_size,

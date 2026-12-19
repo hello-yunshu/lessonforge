@@ -373,7 +373,7 @@ impl Guest for LessonforgeShadowHandler {
     fn metadata() -> HandlerMetadata {
         HandlerMetadata {
             id: HANDLER_ID.into(),
-            version: "1.2.0".into(),
+            version: "1.10.0".into(),
             api_version: 1,
             capabilities: vec![EVALUATE.into()],
         }

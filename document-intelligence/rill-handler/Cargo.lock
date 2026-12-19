@@ -139,7 +139,7 @@ checksum = "c83bff1d572d6b9aeef67ddfc8448e4a3737909cb28e81f97c791b9018703e52"
 
 [[package]]
 name = "lessonforge-shadow-handler"
-version = "1.2.0"
+version = "1.10.0"
 dependencies = [
  "serde",
  "serde_json",

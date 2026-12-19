@@ -1,4 +1,4 @@
-"""Compare the vendored Handler ABI with the pinned upstream v1.2.0 WIT."""
+"""Compare the vendored Handler ABI with the pinned upstream v1.10.0 WIT."""
 
 from __future__ import annotations
 

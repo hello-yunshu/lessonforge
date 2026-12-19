@@ -12,7 +12,7 @@ from document_intelligence.rill.adoption import (
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify the immutable RillML 1.2.0 release index")
+    parser = argparse.ArgumentParser(description="Verify the immutable RillML 1.10.0 release index")
     parser.add_argument("--index", type=Path)
     args = parser.parse_args()
     lock = load_adoption_lock()

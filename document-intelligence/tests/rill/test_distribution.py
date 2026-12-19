@@ -10,12 +10,12 @@ def artifact(data: bytes) -> ReleaseArtifact:
     return ReleaseArtifact(
         kind="runtime",
         id="rill-runtime",
-        version="1.2.0",
+        version="1.10.0",
         runtimeApiVersion=2,
         targetOs="linux",
         targetArch="x86_64",
         targetLibc="gnu",
-        url="https://github.com/hello-yunshu/rill-ml/releases/download/v1.2.0/rill-runtime-1.2.0-linux-x86_64",
+        url="https://github.com/hello-yunshu/rill-ml/releases/download/v1.10.0/rill-runtime-1.10.0-linux-x86_64",
         sha256=hashlib.sha256(data).hexdigest(),
         size=len(data),
     )
@@ -24,7 +24,7 @@ def artifact(data: bytes) -> ReleaseArtifact:
 def test_stage_probe_activate_and_rollback_preserves_previous_good(tmp_path) -> None:
     manager = RillRuntimeManager(tmp_path)
     lock = load_adoption_lock()
-    first = b"#!/usr/bin/env python3\nprint('1.2.0')\n"
+    first = b"#!/usr/bin/env python3\nprint('1.10.0')\n"
     first_artifact = artifact(first)
     first_staged = manager.stage_bytes(first, first_artifact)
     first_path = manager.activate(first_staged, first_artifact, lock=lock)

@@ -206,7 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("rill-shadow-snapshot", help="persist Rill and drift state")
     sub.add_parser("rill-shadow-reset", help="snapshot then reset Shadow state")
 
-    rill = sub.add_parser("rill", help="manage the verified Rill 1.2.0 adoption bundle")
+    rill = sub.add_parser("rill", help="manage the verified Rill 1.10.0 adoption bundle")
     rill_commands = rill.add_subparsers(dest="rill_command", required=True)
     rill_commands.add_parser("status", help="show the active bundle qualification")
     verify_release = rill_commands.add_parser(
@@ -218,9 +218,9 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--model", type=Path, required=True)
     install.add_argument("--handler", type=Path, required=True)
     install.add_argument("--model-id", required=True)
-    install.add_argument("--model-version", default="1.2.0")
+    install.add_argument("--model-version", default="1.10.0")
     install.add_argument("--handler-id", required=True)
-    install.add_argument("--handler-version", default="1.2.0")
+    install.add_argument("--handler-version", default="1.10.0")
     install.add_argument("--model-key-id", required=True)
     install.add_argument("--model-public-key", required=True)
     install.add_argument("--handler-key-id", required=True)

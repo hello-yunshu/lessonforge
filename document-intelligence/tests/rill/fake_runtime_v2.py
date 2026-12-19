@@ -41,12 +41,12 @@ for line in sys.stdin:
             request_id,
             {
                 "kind": "handshake",
-                "runtimeVersion": "1.2.0",
+                "runtimeVersion": "1.10.0",
                 "modelPackId": "lessonforge.test",
-                "modelPackVersion": "1.2.0",
+                "modelPackVersion": "1.10.0",
                 "capabilities": CAPABILITIES,
                 "handlerId": "lessonforge.test.handler",
-                "handlerVersion": "1.2.0",
+                "handlerVersion": "1.10.0",
                 "handlerApiVersion": 1,
                 "effectiveCapabilities": CAPABILITIES,
             },
@@ -58,7 +58,7 @@ for line in sys.stdin:
                 "kind": "health",
                 "healthy": MODE != "unhealthy",
                 "modelPackId": "lessonforge.test",
-                "modelPackVersion": "1.2.0",
+                "modelPackVersion": "1.10.0",
             },
         )
     elif method == "invoke":

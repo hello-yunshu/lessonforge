@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
   "id": "org.lessonforge.shadow.model",
-  "version": "1.2.0",
+  "version": "1.10.0",
   "runtimeApiVersion": 2,
-  "minRuntimeVersion": "1.2.0",
+  "minRuntimeVersion": "1.10.0",
   "publisherKeyId": "lessonforge-ci-test-2026",
   "capabilities": [
     "org.lessonforge.shadow.evaluate"

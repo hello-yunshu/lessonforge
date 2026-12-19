@@ -1,7 +1,7 @@
 """The frozen RillML Stable IPC v2 wire contract.
 
 Preview v3 remains in :mod:`document_intelligence.rill.protocol`; this module
-contains only the official 1.2.0 stable request/response shapes.
+contains only the official 1.10.0 stable request/response shapes.
 """
 
 from __future__ import annotations

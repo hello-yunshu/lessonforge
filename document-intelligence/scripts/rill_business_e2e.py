@@ -1,4 +1,4 @@
-"""Qualify LessonForge's real Stable v2 consumer path on official Runtime 1.2.0."""
+"""Qualify LessonForge's real Stable v2 consumer path on official Runtime 1.10.0."""
 
 # The script is also runnable directly from a checkout, so its import path is
 # intentionally prepared before importing the editable consumer package.
@@ -48,9 +48,9 @@ def main() -> None:
             model_path=args.model,
             handler_path=args.handler,
             model_id="org.lessonforge.shadow.model",
-            model_version="1.2.0",
+            model_version="1.10.0",
             handler_id="org.lessonforge.shadow.handler",
-            handler_version="1.2.0",
+            handler_version="1.10.0",
             model_key_id="lessonforge-ci-test-2026",
             model_public_key=args.public_key,
             handler_key_id="lessonforge-ci-test-2026",

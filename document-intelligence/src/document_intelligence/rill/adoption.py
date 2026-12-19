@@ -68,12 +68,12 @@ class RillAdoptionLock(BaseModel):
 
     @model_validator(mode="after")
     def validate_frozen_identity(self) -> RillAdoptionLock:
-        if self.supported != "1.2.0" or self.tested != self.supported:
-            raise ValueError("LessonForge only supports and tests the locked RillML 1.2.0")
-        if self.tag != "v1.2.0" or self.commit != "dc96fdb3bf55eacdd1c093f1be08d1c9daed4400":
-            raise ValueError("RillML adoption identity is not the verified v1.2.0 release")
+        if self.supported != "1.10.0" or self.tested != self.supported:
+            raise ValueError("LessonForge only supports and tests the locked RillML 1.10.0")
+        if self.tag != "v1.10.0" or self.commit != "9dc3dabb75883d13185e70b8f05d2a22b2c7b5fc":
+            raise ValueError("RillML adoption identity is not the verified v1.10.0 release")
         if self.release_index_schema != 3 or self.stable_runtime_api != 2:
-            raise ValueError("RillML 1.2.0 stable contract is schema 3 / API 2")
+            raise ValueError("RillML 1.10.0 stable contract is schema 3 / API 2")
         if self.upstream_latest_stable != self.supported:
             raise ValueError("upstream latest stable must equal the qualified stable release")
         return self
@@ -280,7 +280,7 @@ def verify_release_index_identity(
     for artifact in index.payload.artifacts:
         if artifact.version != adoption.supported:
             raise RillDistributionError(
-                "RILL_ARTIFACT_VERSION_MISMATCH", "release artifact version is not 1.2.0"
+                "RILL_ARTIFACT_VERSION_MISMATCH", "release artifact version is not 1.10.0"
             )
         parsed = urlparse(artifact.url)
         if (

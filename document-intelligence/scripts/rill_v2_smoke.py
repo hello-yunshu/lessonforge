@@ -6,6 +6,7 @@ from pathlib import Path
 
 from document_intelligence.rill.adoption import (
     load_adoption_lock,
+    resolve_target,
     select_runtime,
     verify_artifact_file,
     verify_locked_release_index,
@@ -15,7 +16,7 @@ from document_intelligence.rill.stable_client import StableV2RillClient
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Run Handshake, Health and Invoke against official RillML v1.2.0"
+        description="Run Handshake, Health and Invoke against official RillML v1.10.0"
     )
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("runtime", type=Path)
@@ -25,7 +26,7 @@ def main() -> None:
     lock = load_adoption_lock()
     raw_index = args.index.read_bytes()
     index = verify_locked_release_index(raw_index, lock=lock)
-    runtime_artifact = select_runtime(index, target=("linux", "x86_64", "gnu"), lock=lock)
+    runtime_artifact = select_runtime(index, target=resolve_target(), lock=lock)
     model_artifact = next(
         artifact
         for artifact in index.payload.artifacts
@@ -39,8 +40,6 @@ def main() -> None:
     verify_artifact_file(args.runtime, runtime_artifact)
     verify_artifact_file(args.model, model_artifact)
     verify_artifact_file(args.handler, handler_artifact)
-    key_id, public_key = next(iter(lock.trust.model.items()))
-    handler_key_id, handler_public_key = next(iter(lock.trust.handler.items()))
     command = [
         str(args.runtime),
         "serve",
@@ -48,11 +47,11 @@ def main() -> None:
         str(args.model),
         "--handler",
         str(args.handler),
-        "--model-trust-key",
-        f"{key_id}={public_key}",
-        "--handler-trust-key",
-        f"{handler_key_id}={handler_public_key}",
     ]
+    for key_id, key in lock.trust.model.items():
+        command.extend(["--model-trust-key", f"{key_id}={key}"])
+    for key_id, key in lock.trust.handler.items():
+        command.extend(["--handler-trust-key", f"{key_id}={key}"])
     client = StableV2RillClient(
         command,
         feature_schema_hash="0" * 64,

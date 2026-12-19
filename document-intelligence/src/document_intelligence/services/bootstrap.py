@@ -197,7 +197,7 @@ def build_rill_shadow_service(
     managed_bundle = RillAdoptionManager(settings.workspace).active_bundle()
     runtime_command = settings.rill_runtime_command
     expected_runtime_sha256 = settings.rill_runtime_artifact_sha256
-    expected_runtime_version = "1.2.0"
+    expected_runtime_version = "1.10.0"
     expected_model_id: str | None = None
     expected_model_version: str | None = None
     expected_handler_id: str | None = None

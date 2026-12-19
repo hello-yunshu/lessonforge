@@ -22,14 +22,14 @@ def lock(key: str) -> RillAdoptionLock:
     return RillAdoptionLock.model_validate(
         {
             "upstreamRepository": "hello-yunshu/rill-ml",
-            "supported": "1.2.0",
-            "tested": "1.2.0",
-            "tag": "v1.2.0",
-            "commit": "dc96fdb3bf55eacdd1c093f1be08d1c9daed4400",
+            "supported": "1.10.0",
+            "tested": "1.10.0",
+            "tag": "v1.10.0",
+            "commit": "9dc3dabb75883d13185e70b8f05d2a22b2c7b5fc",
             "releaseIndexSchema": 3,
             "stableRuntimeApi": 2,
             "productionProtocol": "stable-v2",
-            "upstreamLatestStable": "1.2.0",
+            "upstreamLatestStable": "1.10.0",
             "releaseIndexSha256": "0" * 64,
             "trust": {
                 "releaseIndex": {"test-key": key},
@@ -51,12 +51,12 @@ def signed_index(private: Ed25519PrivateKey) -> bytes:
             {
                 "kind": "runtime",
                 "id": "rill-runtime",
-                "version": "1.2.0",
+                "version": "1.10.0",
                 "runtimeApiVersion": 2,
                 "targetOs": "linux",
                 "targetArch": "x86_64",
                 "targetLibc": "gnu",
-                "url": "https://github.com/hello-yunshu/rill-ml/releases/download/v1.2.0/rill-runtime-1.2.0-linux-x86_64",
+                "url": "https://github.com/hello-yunshu/rill-ml/releases/download/v1.10.0/rill-runtime-1.10.0-linux-x86_64",
                 "sha256": "a" * 64,
                 "size": 10,
             }
@@ -70,8 +70,8 @@ def test_real_lock_is_immutable_and_v3_is_not_production() -> None:
     from document_intelligence.rill.adoption import load_adoption_lock
 
     adoption = load_adoption_lock()
-    assert adoption.supported == adoption.tested == "1.2.0"
-    assert adoption.commit == "dc96fdb3bf55eacdd1c093f1be08d1c9daed4400"
+    assert adoption.supported == adoption.tested == "1.10.0"
+    assert adoption.commit == "9dc3dabb75883d13185e70b8f05d2a22b2c7b5fc"
     assert adoption.production_protocol == "stable-v2"
 
 

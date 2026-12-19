@@ -1,4 +1,4 @@
-"""Production consumer for the official RillML 1.2.0 Stable IPC v2."""
+"""Production consumer for the official RillML 1.10.0 Stable IPC v2."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ class _DecisionOutput(BaseModel):
     decision_id: str | None = Field(default=None, alias="decisionId", min_length=1, max_length=128)
     action: ShadowAction
     selected_arm: int | None = Field(default=None, alias="selectedArm", ge=0)
-    policy_version: str = Field(default="rillml-1.2.0", alias="policyVersion", max_length=127)
+    policy_version: str = Field(default="rillml-1.10.0", alias="policyVersion", max_length=127)
     confidence: float = Field(ge=0.0, le=1.0)
     reason_codes: list[str] = Field(
         default_factory=lambda: ["RILL_STABLE_V2"], alias="reasonCodes", max_length=32
@@ -79,7 +79,7 @@ class StableV2RillClient(RillShadowClient):
         max_message_bytes: int = 1024 * 1024,
         environment: Mapping[str, str] | None = None,
         expected_runtime_sha256: str | None = None,
-        expected_runtime_version: str = "1.2.0",
+        expected_runtime_version: str = "1.10.0",
         expected_model_pack_id: str | None = None,
         expected_model_pack_version: str | None = None,
         expected_handler_id: str | None = None,

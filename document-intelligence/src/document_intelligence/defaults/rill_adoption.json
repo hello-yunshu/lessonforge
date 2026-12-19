@@ -1,14 +1,14 @@
 {
   "upstreamRepository": "hello-yunshu/rill-ml",
-  "supported": "1.2.0",
-  "tested": "1.2.0",
-  "tag": "v1.2.0",
-  "commit": "dc96fdb3bf55eacdd1c093f1be08d1c9daed4400",
+  "supported": "1.10.0",
+  "tested": "1.10.0",
+  "tag": "v1.10.0",
+  "commit": "9dc3dabb75883d13185e70b8f05d2a22b2c7b5fc",
   "releaseIndexSchema": 3,
   "stableRuntimeApi": 2,
   "productionProtocol": "stable-v2",
-  "upstreamLatestStable": "1.2.0",
-  "releaseIndexSha256": "fb876573dab2f563a63ffa02e3b7faf62f7348b166f0cb752f59de6bba937e06",
+  "upstreamLatestStable": "1.10.0",
+  "releaseIndexSha256": "fac89408a409cdc11febbc2d4b21bbf08330c6b7ee19fc039a46d06d43b185ab",
   "trust": {
     "releaseIndex": {
       "rillml-examples-2026-001": "29fd1fc2f22bd7e405aec167ff0a0d8de791f011c415075d4c5f9f64fd93fc2e",
@@ -26,8 +26,8 @@
   "qualification": {
     "tagIdentity": "verified-live",
     "releaseIndexSignature": "verified-live",
-    "runtimeArtifact": "pending-platform-run",
-    "ipcHandshakeHealthInvoke": "pending-platform-run",
+    "runtimeArtifact": "verified-macos-aarch64",
+    "ipcHandshakeHealthInvoke": "verified-macos-aarch64",
     "fallback": "covered-by-local-tests",
     "previewV3": "present-disabled-for-production"
   }
